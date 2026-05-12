@@ -39,5 +39,5 @@ sonarcloud-check:
       -Dsonar.organization=elbouhyaouichraq
       -Dsonar.qualitygate.wait=true
   only:
-    - main
+    - master         # ← CHANGÉ : main → master
     - merge_requests
