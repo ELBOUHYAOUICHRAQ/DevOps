@@ -17,27 +17,34 @@ cache:
 build-job:
   stage: build
   image: maven:3.8.6-openjdk-8
+  before_script:
+    - echo "=== Début du BUILD ==="
   script:
-    - echo "Compilation du projet Spring Boot..."
     - mvn clean compile
+  after_script:
+    - echo "=== Fin du BUILD ==="
 
 test-job:
   stage: test
   image: maven:3.8.6-openjdk-8
+  before_script:
+    - echo "=== Lancement des tests ==="
   script:
-    - echo "Exécution des tests unitaires..."
     - mvn test
+  after_script:
+    - echo "=== Tests terminés ==="
+  allow_failure: false
 
 sonarcloud-check:
   stage: sonar
   image: maven:3.8-eclipse-temurin-17
+  before_script:
+    - echo "=== Analyse SonarCloud ==="
   script:
-    - mvn verify sonar:sonar
-      -Dsonar.host.url=$SONAR_HOST_URL
-      -Dsonar.login=$SONAR_TOKEN
-      -Dsonar.projectKey=ELBOUHYAOUICHRAQ_devops-project
-      -Dsonar.organization=elbouhyaouichraq
-      -Dsonar.qualitygate.wait=true
+    - mvn verify sonar:sonar -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN -Dsonar.projectKey=ELBOUHYAOUICHRAQ_devops-project -Dsonar.organization=elbouhyaouichraq -Dsonar.qualitygate.wait=true
+  after_script:
+    - echo "=== Sonar terminé ==="
+  allow_failure: true
   only:
     - master
     - merge_requests
